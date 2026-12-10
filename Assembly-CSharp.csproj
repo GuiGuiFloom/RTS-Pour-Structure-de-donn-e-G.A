@@ -57,6 +57,7 @@
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\Sripts\Units\UnitMouvement.cs" />
     <Compile Include="Assets\Sripts\CameraController.cs" />
+    <Compile Include="Assets\UniteAttackState.cs" />
     <Compile Include="Assets\UniteFollowState.cs" />
     <Compile Include="Assets\UniteIdleState.cs" />
     <Compile Include="Assets\Sripts\Units\UnitSelctionManager.cs" />

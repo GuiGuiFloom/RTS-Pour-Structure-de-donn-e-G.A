@@ -7,6 +7,7 @@ public class UnitMouvement : MonoBehaviour
     NavMeshAgent agent;
     public LayerMask ground;
 
+    public bool isComandedtoMove;
 
     private void Start()
     {
@@ -27,12 +28,18 @@ public class UnitMouvement : MonoBehaviour
             //Si le raycast a touché le ground l'unité se deplacera vers le hit point
             if (Physics.Raycast(ray, out hit, Mathf.Infinity, ground))
             {
+                isComandedtoMove = true;
                 agent.SetDestination(hit.point);
 
             }
 
         }
 
+        //l'agent a atteint la destination
+        if(agent.hasPath == false || agent.remainingDistance <= agent.stoppingDistance)
+        {
 
+            isComandedtoMove=false;
+        }
     }
 }

@@ -9,6 +9,7 @@ public class UniteIdleState : StateMachineBehaviour
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateinfo, int layerindex)
     {
         attackController = animator.transform.GetComponent<AttackController>();
+        attackController.SetIdleMaterial();
     }
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
