@@ -1,0 +1,124 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class UnitSelectionBox : MonoBehaviour
+{
+    Camera myCam;
+
+    [SerializeField]
+    RectTransform boxVisual;
+
+    Rect selectionBox;
+
+    Vector2 startPosition;
+    Vector2 endPosition;
+
+    private void Start()
+    {
+        myCam = Camera.main;
+        startPosition = Vector2.zero;
+        endPosition = Vector2.zero;
+        DrawVisual();
+    }
+
+    private void Update()
+    {
+        // When Clicked
+        if (Input.GetMouseButtonDown(0))
+        {
+            startPosition = Input.mousePosition;
+
+            // For selection the Units
+            selectionBox = new Rect();
+        }
+
+        // When Dragging
+        if (Input.GetMouseButton(0))
+        {
+
+            if (boxVisual.rect.width >0 || boxVisual.rect.height > 0)
+            {
+
+                UnitSelctionManager.instance.DeselectAll();
+
+                SelectUnits();
+
+            }
+
+
+            endPosition = Input.mousePosition;
+            DrawVisual();
+            DrawSelection();
+        }
+
+        // When Releasing
+        if (Input.GetMouseButtonUp(0))
+        {
+            SelectUnits();
+
+            startPosition = Vector2.zero;
+            endPosition = Vector2.zero;
+            DrawVisual();
+        }
+    }
+
+    void DrawVisual()
+    {
+        // calcule la position de depart et finale de la selection box.
+        Vector2 boxStart = startPosition;
+        Vector2 boxEnd = endPosition;
+
+        // Calcule le centre de la selection box
+        Vector2 boxCenter = (boxStart + boxEnd) / 2;
+
+        // met la position du viesuel de la box au centre de.
+        boxVisual.position = boxCenter;
+
+        // calcule la taille en largeur et en hauteur de la selection box.
+        Vector2 boxSize = new Vector2(Mathf.Abs(boxStart.x - boxEnd.x), Mathf.Abs(boxStart.y - boxEnd.y));
+
+        // met la taille du visuel de la box en fonction de la taille calculée .
+        boxVisual.sizeDelta = boxSize;
+    }
+
+    void DrawSelection()
+    {
+        if (Input.mousePosition.x < startPosition.x)
+        {
+            selectionBox.xMin = Input.mousePosition.x;
+            selectionBox.xMax = startPosition.x;
+        }
+        else
+        {
+            selectionBox.xMin = startPosition.x;
+            selectionBox.xMax = Input.mousePosition.x;
+        }
+
+
+        if (Input.mousePosition.y < startPosition.y)
+        {
+            selectionBox.yMin = Input.mousePosition.y;
+            selectionBox.yMax = startPosition.y;
+        }
+        else
+        {
+            selectionBox.yMin = startPosition.y;
+            selectionBox.yMax = Input.mousePosition.y;
+        }
+    }
+
+
+    //methode permetant de check si les unitées selectioner sont presentes
+    // dans la liste unitSelected et lesselectionne si non
+    void SelectUnits()
+    {
+        foreach (var unit in UnitSelctionManager.instance.allUnits)
+        {
+            if (selectionBox.Contains(myCam.WorldToScreenPoint(unit.transform.position)))
+            {
+                UnitSelctionManager.instance.DragSelect(unit);
+            }
+        }
+    }
+}
